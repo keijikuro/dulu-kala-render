@@ -1,0 +1,16 @@
+name: Render Ep7
+on: [push, workflow_dispatch]
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -o ep7.zip -d proyek
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - run: sudo apt-get update && sudo apt-get install -y libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 libpango-1.0-0 libcairo2
+      - run: cd proyek && (npm ci || npm install)
+      - run: cd proyek && npm run check:ulang-hari
+      - run: cd proyek && npm run render:ulang-hari
+      - uses: actions/upload-artifact@v4
+        with: {name: ep7-ulang-hari-mp4, path: proyek/out/ulang_hari.mp4}
