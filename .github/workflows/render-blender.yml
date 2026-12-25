@@ -6,7 +6,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        chunk: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+        chunk: [0,1,2,3,4,5,6,7,8,9,10,11]
     steps:
       - uses: actions/checkout@v4
       - name: Install Blender
@@ -15,10 +15,10 @@ jobs:
           tar -xf blender-4.2.9-linux-x64.tar.xz
       - name: Render chunk
         run: |
-          START=$(( ${{ matrix.chunk }} * 41 + 1 )); END=$(( START + 40 )); if [ $END -gt 802 ]; then END=802; fi
+          START=$(( ${{ matrix.chunk }} * 20 + 1 )); END=$(( START + 19 )); if [ $END -gt 240 ]; then END=240; fi
           mkdir -p frames
-          ./blender-4.2.9-linux-x64/blender -b part11_mullet.blend --python-expr "import bpy; bpy.context.scene.cycles.samples=8" -o frames/f_ -s $START -e $END -a
+          ./blender-4.2.9-linux-x64/blender -b part11_remake.blend --python-expr "import bpy; bpy.context.scene.cycles.samples=8" -o frames/f_ -s $START -e $END -a
       - uses: actions/upload-artifact@v4
         with:
-          name: frames-${{ matrix.chunk }}
+          name: remake-${{ matrix.chunk }}
           path: frames/
